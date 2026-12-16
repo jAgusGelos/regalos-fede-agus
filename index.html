@@ -63,7 +63,7 @@ var API = 'https://script.google.com/macros/s/AKfycbyjOwGuIfQevoeQrQkXNVZDX0KIoO
   function cargar(n) {
     fetch(API + '?' + q, { redirect: 'follow' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-      .then(function (html) { document.open(); document.write(html); document.close(); })
+      .then(function (html) { document.open(); document.write(html); document.close(); if (!document.title) document.title = 'Regalos de Navidad'; })
       .catch(function () {
         if (n > 0) return setTimeout(function () { cargar(n - 1); }, 1200);
         document.getElementById('cargando').innerHTML = '<span>No se pudo cargar la lista.</span><button onclick="location.reload()">Reintentar</button>';
